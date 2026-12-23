@@ -17,7 +17,7 @@ code{font-size:.9em;background:#f5f5f5;padding:.1em .35em}
 /* header */
 .site-header{position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:22px clamp(20px,4vw,48px);mix-blend-mode:difference;color:#fff}
 .wordmark{font-family:var(--serif);font-size:22px;letter-spacing:.04em}
-.wordmark span{font-style:italic;font-weight:400}
+.wordmark span{font-style:normal;font-weight:400}
 .burger{width:34px;height:22px;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:0}
 .burger span{display:block;height:1.5px;width:100%;background:currentColor;transition:transform .3s}
 
@@ -29,7 +29,7 @@ code{font-size:.9em;background:#f5f5f5;padding:.1em .35em}
 .menu-overlay a{font-family:var(--serif);font-size:clamp(38px,7vw,64px);line-height:1.15}
 .menu-overlay a:hover{font-style:italic}
 .menu-close{position:absolute;top:14px;right:clamp(20px,4vw,48px);font-size:38px;line-height:1;font-weight:300}
-.menu-sign{position:absolute;bottom:36px;color:var(--muted);font-family:var(--serif);font-style:italic;font-size:18px}
+.menu-sign{position:absolute;bottom:36px;color:var(--muted);font-family:var(--serif);font-style:normal;font-size:18px}
 
 /* hero slideshow */
 .hero{padding:110px clamp(20px,4vw,48px) 40px;max-width:1400px;margin:0 auto}
@@ -45,7 +45,7 @@ code{font-size:.9em;background:#f5f5f5;padding:.1em .35em}
 .hero-controls button{font-size:20px;padding:6px 10px}
 .hero-controls button:hover{opacity:.55}
 .hero-counter{font-size:13px;color:var(--muted);letter-spacing:.15em}
-.hero-caption{text-align:center;margin-top:10px;font-family:var(--serif);font-style:italic;font-size:18px;min-height:1.7em}
+.hero-caption{text-align:center;margin-top:10px;font-family:var(--serif);font-style:normal;font-size:18px;min-height:1.7em}
 .hero-caption .loc{color:var(--muted);font-style:normal;font-family:var(--sans);font-size:13px;margin-left:10px;letter-spacing:.08em}
 
 /* sections */
@@ -70,18 +70,18 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,48px);line-
 
 /* about / contact */
 .about p{max-width:620px;margin-top:22px;font-size:17px}
-.about-sign{font-family:var(--serif);font-style:italic;font-size:clamp(30px,5vw,44px)!important;margin-top:34px!important}
+.about-sign{font-family:var(--serif);font-style:normal;font-size:clamp(30px,5vw,44px)!important;margin-top:34px!important}
 .contact p{margin-top:22px;font-size:17px}
 
 .site-footer{max-width:var(--maxw);margin:0 auto;padding:50px clamp(20px,4vw,48px) 60px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px;color:var(--muted)}
-.site-footer .muted{font-family:var(--serif);font-style:italic;font-size:15px}
+.site-footer .muted{font-family:var(--serif);font-style:normal;font-size:15px}
 
 /* lightbox */
 .lightbox{position:fixed;inset:0;z-index:60;background:#fff;display:none;align-items:center;justify-content:center}
 .lightbox.open{display:flex}
 .lb-figure{max-width:min(92vw,1400px);max-height:92vh;text-align:center}
 .lb-figure img{max-width:100%;max-height:84vh;margin:0 auto;object-fit:contain}
-.lb-figure figcaption{margin-top:16px;font-family:var(--serif);font-style:italic;font-size:18px}
+.lb-figure figcaption{margin-top:16px;font-family:var(--serif);font-style:normal;font-size:18px}
 .lb-figure figcaption .loc{color:var(--muted);font-style:normal;font-family:var(--sans);font-size:13px;margin-left:10px}
 .lb-close{position:absolute;top:14px;right:clamp(20px,4vw,48px);font-size:38px;line-height:1;font-weight:300;z-index:2}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);font-size:26px;padding:16px;z-index:2}
