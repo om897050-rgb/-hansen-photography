@@ -191,3 +191,9 @@
     });
   });
 })();
+
+(function(){
+  var t=document.getElementById('heroOverlayTitle');
+  function sync(){ if(t) t.hidden=!document.querySelector('.hero-slide img'); }
+  sync(); setInterval(sync,800);
+})();
