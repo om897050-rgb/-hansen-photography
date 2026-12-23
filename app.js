@@ -2,7 +2,7 @@
   "use strict";
   var SERIES_LABEL = { travel: "旅行", hotel: "酒店", collection: "Collection" };
   var photos = [];
-  var currentFilter = "all";
+  var currentFilter = "all"; var currentSub = null; window.__setSub=function(s){currentSub=s;currentFilter="collection";buildGrid();};
   var heroList = [], heroIdx = 0, heroTimer = null;
   var lbList = [], lbIdx = 0;
 
@@ -76,6 +76,7 @@
   /* ---------- grid + filters ---------- */
   function visiblePhotos() {
     var pool = photos.filter(function (p) { return !p.coverOnly; });
+    if(currentSub) return pool.filter(function(p){return p.sub===currentSub;});
     return currentFilter === "all" ? pool : pool.filter(function (p) { return p.series === currentFilter; });
   }
   function buildGrid() {
@@ -100,7 +101,7 @@
   $("filters").addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-filter]");
     if (!btn) return;
-    currentFilter = btn.dataset.filter;
+    currentFilter = btn.dataset.filter; currentSub = null;
     $("filters").querySelectorAll("button").forEach(function (b) {
       b.classList.toggle("active", b === btn);
     });
@@ -217,5 +218,12 @@ document.querySelectorAll('.series-item > button').forEach(function(b){
   b.addEventListener('click',function(){
     var sub=b.parentElement.querySelector('.series-sub');
     if(sub) sub.classList.toggle('open');
+  });
+});
+
+document.querySelectorAll('[data-sub]').forEach(function(el){
+  el.addEventListener('click',function(){
+    if(window.__setSub) window.__setSub(el.getAttribute('data-sub'));
+    document.getElementById('work').scrollIntoView({behavior:'smooth'});
   });
 });
