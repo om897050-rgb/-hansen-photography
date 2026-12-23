@@ -88,9 +88,24 @@
 
   <!-- 系列索引 -->
   <section class="series-index" aria-label="系列">
-    <button data-series-link="travel"><span class="series-name">Travel</span></button>
-    <button data-series-link="hotel"><span class="series-name">Hotels</span></button>
-    <button data-series-link="collection"><span class="series-name">Collection</span></button>
+    <div class="series-item">
+      <button data-series-link="travel"><span class="series-name">Travel</span></button>
+      <div class="series-sub" hidden>
+        <span>Cape Town</span><span>Japan</span><span>Shanghai</span><span>Yunnan</span><span>Jiangsu</span>
+      </div>
+    </div>
+    <div class="series-item">
+      <button data-series-link="hotel"><span class="series-name">Hotels</span></button>
+      <div class="series-sub" hidden>
+        <span>Park Hyatt Suzhou</span><span>Banyan Tree Ringha</span><span>Songtsam Lodge</span><span>The St. Regis Zhuhai</span>
+        <span class="side-sub-jp">大阪ステーションホテル<small>The Osaka Station Hotel, Autograph Collection</small></span>
+        <span class="side-sub-jp">ザ・プリンス 京都宝ヶ池<small>The Prince Kyoto Takaragaike, Autograph Collection</small></span>
+      </div>
+    </div>
+    <div class="series-item">
+      <button data-series-link="collection"><span class="series-name">Collection</span></button>
+      <div class="series-sub" hidden></div>
+    </div>
   </section>
 
   <!-- 作品墙 -->

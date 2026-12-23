@@ -212,3 +212,11 @@
     });
   });
 })();
+
+// 主页系列索引点击展开小标题
+document.querySelectorAll('.series-item > button').forEach(function(b){
+  b.addEventListener('click',function(){
+    var sub=b.parentElement.querySelector('.series-sub');
+    if(sub) sub.hidden=!sub.hidden;
+  });
+});
