@@ -275,3 +275,18 @@ document.getElementById('backLink').addEventListener('click',function(){
 document.querySelectorAll('[data-sub]').forEach(function(el){
   el.addEventListener('click',function(){ openSeriesView('collection',el.getAttribute('data-sub')); });
 });
+
+// 側邊欄所有小標題可點進系列視圖
+document.querySelectorAll('.side-series-item').forEach(function(item){
+  var btn=item.querySelector('button[data-series-link]');
+  if(!btn) return;
+  var series=btn.getAttribute('data-series-link');
+  item.querySelectorAll('.side-sub .sub-inner > span').forEach(function(sp){
+    if(sp.hasAttribute('data-sub')) return;
+    sp.classList.add('sub-link');
+    sp.addEventListener('click',function(){
+      var name=sp.childNodes[0].textContent.trim();
+      openSeriesView(series,name);
+    });
+  });
+});
