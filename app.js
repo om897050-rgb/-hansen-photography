@@ -180,7 +180,6 @@
       var f=btn.getAttribute('data-series-link');
       var target=document.querySelector('.filters button[data-filter="'+f+'"]');
       if(target) target.click();
-      document.getElementById('work').scrollIntoView({behavior:'smooth'});
     });
   });
 })();
