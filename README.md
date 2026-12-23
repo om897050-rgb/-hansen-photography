@@ -54,3 +54,5 @@ python3 -m http.server 8000
 2. 把本目录推到一个 GitHub 仓库，在 Vercel 里 Import 该仓库；或用 Vercel CLI 在本目录执行 `vercel --prod`。
 3. Framework Preset 选 “Other”，Build Command 留空，Output Directory 留空（根目录）。
 4. 部署后先得到 `*.vercel.app` 免费网址；买域名后在 Vercel 项目 Settings → Domains 里添加域名，按提示在域名服务商处加 DNS 记录即可绑定。
+
+Live site: https://hansen-photography.vercel.app
