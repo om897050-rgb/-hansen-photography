@@ -1,3 +1,10 @@
 [
-  {"file":"5EACF7C4-10A5-4706-BDEE-D789987B5121 2.JPG","title":"","location":"","series":"collection","cover":true}
+  {
+    "file": "5EACF7C4-10A5-4706-BDEE-D789987B5121 2.JPG",
+    "title": "",
+    "location": "",
+    "series": "collection",
+    "cover": true,
+    "coverOnly": true
+  }
 ]

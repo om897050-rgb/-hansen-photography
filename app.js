@@ -75,7 +75,8 @@
 
   /* ---------- grid + filters ---------- */
   function visiblePhotos() {
-    return currentFilter === "all" ? photos : photos.filter(function (p) { return p.series === currentFilter; });
+    var pool = photos.filter(function (p) { return !p.coverOnly; });
+    return currentFilter === "all" ? pool : pool.filter(function (p) { return p.series === currentFilter; });
   }
   function buildGrid() {
     var grid = $("grid"), list = visiblePhotos();
@@ -174,14 +175,6 @@
 
 // series index: counts + click to filter
 (function(){
-  fetch('photos.json').then(function(r){return r.json();}).then(function(data){
-    var counts={travel:0,hotel:0,collection:0};
-    (Array.isArray(data)?data:[]).forEach(function(p){ if(p&&counts[p.series]!=null) counts[p.series]++; });
-    document.querySelectorAll('[data-count]').forEach(function(el){
-      var n=counts[el.getAttribute('data-count')]||0;
-      el.textContent=n?('('+n+')'):'';
-    });
-  }).catch(function(){});
   document.querySelectorAll('[data-series-link]').forEach(function(btn){
     btn.addEventListener('click',function(){
       var f=btn.getAttribute('data-series-link');
@@ -196,4 +189,12 @@
   var t=document.getElementById('heroOverlayTitle');
   function sync(){ if(t) t.hidden=!document.querySelector('.hero-slide img'); }
   sync(); setInterval(sync,800);
+})();
+
+(function(){
+  function syncControls(){
+    var c=document.getElementById('heroControls');
+    if(c && document.querySelectorAll('.hero-slide').length<=1) c.hidden=true;
+  }
+  syncControls(); setInterval(syncControls,800);
 })();
