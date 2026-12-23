@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var SERIES_LABEL = { travel: "旅行", hotel: "酒店", street: "街头" };
+  var SERIES_LABEL = { travel: "旅行", hotel: "酒店", collection: "Collection" };
   var photos = [];
   var currentFilter = "all";
   var heroList = [], heroIdx = 0, heroTimer = null;

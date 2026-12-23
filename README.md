@@ -19,7 +19,7 @@ photos/       照片文件放这里
 
 ```json
 [
-  { "file": "manila-01.jpg", "title": "马尼拉的清晨", "location": "Manila", "series": "street", "cover": true },
+  { "file": "manila-01.jpg", "title": "马尼拉的清晨", "location": "Manila", "series": "collection", "cover": true },
   { "file": "hotel-01.jpg",  "title": "",            "location": "Osaka",  "series": "hotel",  "cover": false }
 ]
 ```
@@ -28,7 +28,7 @@ photos/       照片文件放这里
 - `file`：`photos/` 里的文件名（必填）。
 - `title`：标题，可留空。
 - `location`：地点，可留空。
-- `series`：`travel`（旅行）/ `hotel`（酒店）/ `street`（街头）。
+- `series`：`travel`（旅行）/ `hotel`（酒店）/ `collection`（Collection）。
 - `cover`：`true` 的照片进入首页大图幻灯片；若一张都没标，自动取前 8 张。建议标 3–6 张最强的。
 
 改完保存、重新部署即可，不需要改任何代码。
