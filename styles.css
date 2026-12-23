@@ -2,7 +2,7 @@
   --bg:#FFFFFF; --ink:#0A0A0A; --muted:#6B6B6B;
   --line:rgba(10,10,10,.14);
   --serif:"Libre Caslon Text","Times New Roman",Times,Georgia,serif;
-  --sans:"Inter",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  --sans:Arial,Helvetica,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
   --maxw:1100px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
