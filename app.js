@@ -233,7 +233,7 @@ document.querySelectorAll('[data-sub]').forEach(function(el){
 var SERIES_SUBS={
   travel:{title:'Travel',sub:'',items:['Cape Town','Japan','Shanghai','Yunnan','Jiangsu']},
   hotel:{title:'Hotels',sub:'',items:['Park Hyatt Suzhou','Banyan Tree Ringha','Songtsam Shangri-La & Tacheng','The St. Regis Zhuhai','大阪ステーションホテル','ザ・プリンス 京都宝ヶ池']},
-  collection:{title:'Collection',sub:'',items:['飛馳','明天']}
+  collection:{title:'Collection',sub:'',items:['飛馳','明天'],intro:{'飛馳':'擦肩而過的人群，疾馳而過的電車。我們這一生，究竟要與多少人相遇，又要與多少人分開？或許大多數相逢都沒有名字，大多數離別也不曾留下痕跡。城市裡的時間彷彿被調快了，街燈亮起又熄滅，列車進站又離站，每個人都在奔赴某個目的地，卻很少有人知道自己究竟錯過了什麼。生活被切割成一個又一個需要趕上的時刻，連偶然的相遇，也漸漸成了來不及停留的過場。於是，人潮依舊洶湧，我們卻越來越難記住彼此。'}}
 };
 function openSeriesView(series,sub){
   var cfg=SERIES_SUBS[series]; if(!cfg) return;
@@ -244,7 +244,7 @@ function openSeriesView(series,sub){
   var ct=document.getElementById('contact'); if(ct) ct.hidden=true;
   var v=document.getElementById('seriesView'); v.hidden=false;
   document.getElementById('seriesViewTitle').textContent=cfg.title;
-  document.getElementById('seriesViewSub').textContent=cfg.sub||'';
+  document.getElementById('seriesViewSub').textContent=(cfg.intro&&cfg.intro[sub])||cfg.sub||'';
   var list=document.getElementById('seriesViewList'); list.innerHTML='';
   cfg.items.forEach(function(name){
     var sp=document.createElement('span'); sp.textContent=name;
