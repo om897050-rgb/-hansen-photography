@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hansen Photography — a mere nobody</title>
+<meta name="description" content="Hansen 的摄影作品集：旅行、酒店与街头。自然色彩，直出。a mere nobody.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hansen Photography — a mere nobody">
+<meta property="og:description" content="旅行、酒店与街头摄影。自然色彩，直出。">
+<!-- TODO: 部署后把 og:url 改成正式域名，并可加 og:image 指向一张封面照片 -->
+<meta property="og:url" content="">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a class="wordmark" href="#top">Hansen <span>Photography</span></a>
+  <button class="burger" id="burgerBtn" aria-label="打开菜单" aria-expanded="false">
+    <span></span><span></span>
+  </button>
+</header>
+
+<nav class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <button class="menu-close" id="menuCloseBtn" aria-label="关闭菜单">&times;</button>
+  <ul>
+    <li><a href="#work" data-menu-link>Work</a></li>
+    <li><a href="#about" data-menu-link>About</a></li>
+    <li><a href="#contact" data-menu-link>Contact</a></li>
+  </ul>
+  <p class="menu-sign">a mere nobody</p>
+</nav>
+
+<main id="top">
+
+  <!-- 首页大图幻灯片 -->
+  <section class="hero" id="hero">
+    <div class="hero-stage" id="heroStage">
+      <!-- 有照片时 JS 在此放幻灯片；无照片时显示下方空状态 -->
+      <div class="hero-empty" id="heroEmpty">
+        <p class="hero-empty-kicker">Travel &middot; Hotels &middot; Street</p>
+        <h1 class="hero-empty-title">a mere nobody</h1>
+        <p class="hero-empty-note">作品即将上架。</p>
+      </div>
+    </div>
+    <div class="hero-controls" id="heroControls" hidden>
+      <button id="heroPrev" aria-label="上一张">&larr;</button>
+      <span class="hero-counter" id="heroCounter"></span>
+      <button id="heroNext" aria-label="下一张">&rarr;</button>
+    </div>
+    <p class="hero-caption" id="heroCaption"></p>
+  </section>
+
+  <!-- 作品墙 -->
+  <section class="work" id="work">
+    <div class="section-head">
+      <h2>Work</h2>
+      <div class="filters" id="filters" role="tablist" aria-label="系列筛选">
+        <button data-filter="all" class="active">全部</button>
+        <button data-filter="travel">旅行</button>
+        <button data-filter="hotel">酒店</button>
+        <button data-filter="street">街头</button>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="work-empty" id="workEmpty">
+      <p>暂无作品。</p>
+      <p class="muted">把照片放进 <code>photos/</code> 并在 <code>photos.json</code> 加一行即可上架，方法见 README。</p>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section class="about" id="about">
+    <h2>About</h2>
+    <!-- TODO: Hansen 在此改成自己的介绍文案 -->
+    <p class="about-sign">a mere nobody</p>
+    <p>旅行、酒店与街头。喜欢自然的色彩，照片以直出为主，不做过多后期。</p>
+    <p class="muted">（这段是占位文案，之后换成你自己的话。）</p>
+  </section>
+
+  <!-- 联系 -->
+  <section class="contact" id="contact">
+    <h2>Contact</h2>
+    <!-- TODO: 在此填 Hansen 的邮箱 / Instagram 等联系方式，不要编造 -->
+    <p class="muted">联系方式待补充。</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>&copy; <span id="year"></span> Hansen Photography</p>
+  <p class="muted">a mere nobody</p>
+</footer>
+
+<!-- 全屏灯箱 -->
+<div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="照片查看">
+  <button class="lb-close" id="lbClose" aria-label="关闭">&times;</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="上一张">&larr;</button>
+  <figure class="lb-figure">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCaption"></figcaption>
+  </figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="下一张">&rarr;</button>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

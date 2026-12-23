@@ -1,0 +1,173 @@
+(function () {
+  "use strict";
+  var SERIES_LABEL = { travel: "旅行", hotel: "酒店", street: "街头" };
+  var photos = [];
+  var currentFilter = "all";
+  var heroList = [], heroIdx = 0, heroTimer = null;
+  var lbList = [], lbIdx = 0;
+
+  var $ = function (id) { return document.getElementById(id); };
+  $("year").textContent = new Date().getFullYear();
+
+  /* ---------- menu ---------- */
+  var overlay = $("menuOverlay"), burger = $("burgerBtn");
+  function setMenu(open) {
+    overlay.classList.toggle("open", open);
+    overlay.setAttribute("aria-hidden", String(!open));
+    burger.setAttribute("aria-expanded", String(open));
+    document.body.style.overflow = open ? "hidden" : "";
+  }
+  burger.addEventListener("click", function () { setMenu(true); });
+  $("menuCloseBtn").addEventListener("click", function () { setMenu(false); });
+  overlay.querySelectorAll("[data-menu-link]").forEach(function (a) {
+    a.addEventListener("click", function () { setMenu(false); });
+  });
+
+  function captionHTML(p) {
+    var t = p.title || "";
+    var loc = p.location ? '<span class="loc">' + escapeHTML(p.location) + "</span>" : "";
+    return escapeHTML(t) + loc;
+  }
+  function escapeHTML(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function src(p) { return "photos/" + p.file; }
+
+  /* ---------- hero slideshow ---------- */
+  function buildHero() {
+    var stage = $("heroStage");
+    var covers = photos.filter(function (p) { return p.cover; });
+    heroList = covers.length ? covers : photos.slice(0, 8);
+    if (!heroList.length) return; // keep elegant empty state
+    $("heroEmpty").remove();
+    heroList.forEach(function (p, i) {
+      var d = document.createElement("div");
+      d.className = "hero-slide" + (i === 0 ? " active" : "");
+      var img = document.createElement("img");
+      img.src = src(p); img.alt = p.title || "photograph";
+      if (i > 0) img.loading = "lazy";
+      d.appendChild(img);
+      d.addEventListener("click", function () { openLightbox(heroList, heroIdx); });
+      stage.appendChild(d);
+    });
+    if (heroList.length > 1) $("heroControls").hidden = false;
+    showHero(0);
+    restartHeroTimer();
+  }
+  function showHero(i) {
+    if (!heroList.length) return;
+    heroIdx = (i + heroList.length) % heroList.length;
+    var slides = $("heroStage").querySelectorAll(".hero-slide");
+    slides.forEach(function (s, j) { s.classList.toggle("active", j === heroIdx); });
+    $("heroCounter").textContent = (heroIdx + 1) + " / " + heroList.length;
+    $("heroCaption").innerHTML = captionHTML(heroList[heroIdx]);
+  }
+  function restartHeroTimer() {
+    clearInterval(heroTimer);
+    if (heroList.length > 1) {
+      heroTimer = setInterval(function () { showHero(heroIdx + 1); }, 5000);
+    }
+  }
+  $("heroPrev").addEventListener("click", function () { showHero(heroIdx - 1); restartHeroTimer(); });
+  $("heroNext").addEventListener("click", function () { showHero(heroIdx + 1); restartHeroTimer(); });
+
+  /* ---------- grid + filters ---------- */
+  function visiblePhotos() {
+    return currentFilter === "all" ? photos : photos.filter(function (p) { return p.series === currentFilter; });
+  }
+  function buildGrid() {
+    var grid = $("grid"), list = visiblePhotos();
+    grid.innerHTML = "";
+    $("workEmpty").style.display = list.length ? "none" : "";
+    list.forEach(function (p, i) {
+      var fig = document.createElement("figure");
+      fig.className = "grid-item";
+      var frame = document.createElement("div"); frame.className = "frame";
+      var img = document.createElement("img");
+      img.src = src(p); img.alt = p.title || "photograph"; img.loading = "lazy";
+      frame.appendChild(img);
+      var cap = document.createElement("figcaption");
+      cap.innerHTML = captionHTML(p) ||
+        ('<span class="loc">' + (SERIES_LABEL[p.series] || "") + "</span>");
+      fig.appendChild(frame); fig.appendChild(cap);
+      fig.addEventListener("click", function () { openLightbox(list, i); });
+      grid.appendChild(fig);
+    });
+  }
+  $("filters").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-filter]");
+    if (!btn) return;
+    currentFilter = btn.dataset.filter;
+    $("filters").querySelectorAll("button").forEach(function (b) {
+      b.classList.toggle("active", b === btn);
+    });
+    buildGrid();
+  });
+
+  /* ---------- lightbox ---------- */
+  var lb = $("lightbox");
+  function openLightbox(list, i) {
+    lbList = list; lbIdx = i;
+    lb.classList.add("open");
+    lb.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+    showLb();
+  }
+  function closeLightbox() {
+    lb.classList.remove("open");
+    lb.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+  function showLb() {
+    var p = lbList[lbIdx];
+    if (!p) return;
+    $("lbImg").src = src(p);
+    $("lbImg").alt = p.title || "photograph";
+    $("lbCaption").innerHTML = captionHTML(p);
+    var multi = lbList.length > 1;
+    $("lbPrev").style.display = multi ? "" : "none";
+    $("lbNext").style.display = multi ? "" : "none";
+  }
+  function stepLb(d) {
+    if (!lbList.length) return;
+    lbIdx = (lbIdx + d + lbList.length) % lbList.length;
+    showLb();
+  }
+  $("lbClose").addEventListener("click", closeLightbox);
+  $("lbPrev").addEventListener("click", function () { stepLb(-1); });
+  $("lbNext").addEventListener("click", function () { stepLb(1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
+  document.addEventListener("keydown", function (e) {
+    if (lb.classList.contains("open")) {
+      if (e.key === "Escape") closeLightbox();
+      else if (e.key === "ArrowLeft") stepLb(-1);
+      else if (e.key === "ArrowRight") stepLb(1);
+    } else if (overlay.classList.contains("open") && e.key === "Escape") {
+      setMenu(false);
+    }
+  });
+  // touch swipe in lightbox
+  var touchX = null;
+  lb.addEventListener("touchstart", function (e) { touchX = e.changedTouches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", function (e) {
+    if (touchX === null) return;
+    var dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 48) stepLb(dx < 0 ? 1 : -1);
+    touchX = null;
+  }, { passive: true });
+
+  /* ---------- load data ---------- */
+  fetch("photos.json")
+    .then(function (r) { if (!r.ok) throw new Error("photos.json " + r.status); return r.json(); })
+    .then(function (data) {
+      photos = Array.isArray(data) ? data.filter(function (p) { return p && p.file; }) : [];
+      buildHero();
+      buildGrid();
+    })
+    .catch(function (err) {
+      console.error("Failed to load photos.json:", err);
+      buildGrid(); // shows empty state
+    });
+})();
