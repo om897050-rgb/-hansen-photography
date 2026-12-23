@@ -81,6 +81,7 @@
   }
   function buildGrid() {
     var grid = $("grid"), list = visiblePhotos();
+    grid.classList.toggle("sequence", !!currentSub);
     grid.innerHTML = "";
     $("workEmpty").style.display = list.length ? "none" : "";
     list.forEach(function (p, i) {
@@ -88,7 +89,7 @@
       fig.className = "grid-item";
       var frame = document.createElement("div"); frame.className = "frame";
       var img = document.createElement("img");
-      img.src = src(p); img.alt = p.title || "photograph"; img.loading = "lazy";
+      img.src = src(p); img.alt = p.title || "photograph"; img.loading = "lazy"; img.onload=function(){ if(img.naturalHeight>img.naturalWidth) fig.classList.add("portrait"); };
       frame.appendChild(img);
       var cap = document.createElement("figcaption");
       cap.innerHTML = captionHTML(p) ||
@@ -98,7 +99,7 @@
       grid.appendChild(fig);
     });
   }
-  $("filters").addEventListener("click", function (e) {
+  var _f=$("filters"); if(_f) _f.addEventListener("click", function (e) {
     var btn = e.target.closest("button[data-filter]");
     if (!btn) return;
     currentFilter = btn.dataset.filter; currentSub = null;
