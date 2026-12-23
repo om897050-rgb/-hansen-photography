@@ -1,7 +1,7 @@
 :root{
   --bg:#FFFFFF; --ink:#0A0A0A; --muted:#6B6B6B;
   --line:rgba(10,10,10,.14);
-  --serif:"EB Garamond",Georgia,"Times New Roman",serif;
+  --serif:"Times New Roman",Times,Georgia,serif;
   --sans:"Inter",-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
   --maxw:1100px;
 }
