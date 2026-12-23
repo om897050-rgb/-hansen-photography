@@ -194,3 +194,22 @@ h2{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,48px);line-
 .series-view-grid img{width:100%;height:auto;display:block}
 .series-view-grid figcaption{font-size:11px;letter-spacing:.1em;color:var(--grey);margin-top:8px}
 @media(max-width:820px){.series-view{padding:40px 20px 72px}.series-view-body{grid-template-columns:1fr;gap:28px}.series-view-list{flex-direction:row;flex-wrap:wrap}.series-view-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+
+.series-index{position:relative}
+.index-preview{position:absolute;right:56px;top:50%;transform:translateY(-50%);width:340px;pointer-events:none}
+.index-preview img{width:100%;height:auto;display:block}
+@media(max-width:820px){.index-preview{display:none}}
+
+/* Work 小縮略圖，只占一部分 */
+.work{max-width:1100px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.grid .grid-item{margin:0}
+.grid .grid-item img{width:100%;height:auto;display:block}
+.grid figcaption{display:none}
+@media(max-width:820px){.grid{grid-template-columns:repeat(3,1fr);gap:10px}}
+/* 系列頁按參考圖：三列等寬、原比例、均勻間距、無說明 */
+.series-view-grid{grid-template-columns:repeat(3,1fr);gap:20px}
+.series-view-grid figcaption{display:none}
+.series-view{padding:56px 64px 110px}
+.series-view-body{grid-template-columns:190px 1fr;gap:64px}
+.series-view-title{font-size:40px}

@@ -238,6 +238,7 @@ var SERIES_SUBS={
 function openSeriesView(series,sub){
   var cfg=SERIES_SUBS[series]; if(!cfg) return;
   document.getElementById('hero').hidden=true;
+  var _idx=document.querySelector('.series-index'); if(_idx) _idx.hidden=true;
   document.getElementById('work').hidden=true;
   var ab=document.getElementById('about'); if(ab) ab.hidden=true;
   var ct=document.getElementById('contact'); if(ct) ct.hidden=true;
@@ -266,6 +267,7 @@ function openSeriesView(series,sub){
 document.getElementById('backLink').addEventListener('click',function(){
   document.getElementById('seriesView').hidden=true;
   document.getElementById('hero').hidden=false;
+  var _idx=document.querySelector('.series-index'); if(_idx) _idx.hidden=false;
   document.getElementById('work').hidden=false;
   var ab=document.getElementById('about'); if(ab) ab.hidden=false;
   var ct=document.getElementById('contact'); if(ct) ct.hidden=false;
@@ -290,3 +292,11 @@ document.querySelectorAll('.side-series-item').forEach(function(item){
     });
   });
 });
+
+// 索引小標題：懸停預覽窗，點擊進系列頁
+document.querySelectorAll('[data-open-series]').forEach(function(el){
+  el.addEventListener('click',function(){ openSeriesView(el.getAttribute('data-open-series'),el.getAttribute('data-open-sub')); });
+});
+// 返回時回索引頁（封面+索引），Work 不再直接展示
+document.getElementById('backLink').addEventListener('click',function(){
+  });
