@@ -111,7 +111,7 @@
 
   /* ---------- lightbox ---------- */
   var lb = $("lightbox");
-  function openLightbox(list, i) {
+  function openLightbox(list, i) { window.__openLB=openLightbox;
     lbList = list; lbIdx = i;
     lb.classList.add("open");
     lb.setAttribute("aria-hidden", "false");
@@ -165,7 +165,7 @@
   fetch("photos.json")
     .then(function (r) { if (!r.ok) throw new Error("photos.json " + r.status); return r.json(); })
     .then(function (data) {
-      photos = Array.isArray(data) ? data.filter(function (p) { return p && p.file; }) : [];
+      photos = window.__photos = Array.isArray(data) ? data.filter(function (p) { return p && p.file; }) : [];
       buildHero();
       buildGrid();
     })
@@ -227,4 +227,51 @@ document.querySelectorAll('[data-sub]').forEach(function(el){
     if(window.__setSub) window.__setSub(el.getAttribute('data-sub'));
     document.getElementById('work').scrollIntoView({behavior:'smooth'});
   });
+});
+
+// 系列專屬視圖（仿 Chelsea Sun 排版）
+var SERIES_SUBS={
+  travel:{title:'Travel',sub:'',items:['Cape Town','Japan','Shanghai','Yunnan','Jiangsu']},
+  hotel:{title:'Hotels',sub:'',items:['Park Hyatt Suzhou','Banyan Tree Ringha','Songtsam Shangri-La & Tacheng','The St. Regis Zhuhai','大阪ステーションホテル','ザ・プリンス 京都宝ヶ池']},
+  collection:{title:'Collection',sub:'',items:['飛馳','明天']}
+};
+function openSeriesView(series,sub){
+  var cfg=SERIES_SUBS[series]; if(!cfg) return;
+  document.getElementById('hero').hidden=true;
+  document.getElementById('work').hidden=true;
+  var ab=document.getElementById('about'); if(ab) ab.hidden=true;
+  var ct=document.getElementById('contact'); if(ct) ct.hidden=true;
+  var v=document.getElementById('seriesView'); v.hidden=false;
+  document.getElementById('seriesViewTitle').textContent=cfg.title;
+  document.getElementById('seriesViewSub').textContent=cfg.sub||'';
+  var list=document.getElementById('seriesViewList'); list.innerHTML='';
+  cfg.items.forEach(function(name){
+    var sp=document.createElement('span'); sp.textContent=name;
+    if(name===sub) sp.className='active';
+    sp.addEventListener('click',function(){ openSeriesView(series,name); });
+    list.appendChild(sp);
+  });
+  var grid=document.getElementById('seriesViewGrid'); grid.innerHTML='';
+  var pool=(window.__photos||[]).filter(function(p){return !p.coverOnly && p.series===series && p.sub===sub;});
+  pool.forEach(function(p,i){
+    var fig=document.createElement('figure');
+    var img=document.createElement('img'); img.src='photos/'+p.file; img.alt=p.title||'photograph'; img.loading='lazy';
+    fig.appendChild(img);
+    if(p.title||p.location){var cap=document.createElement('figcaption');cap.textContent=[p.title,p.location].filter(Boolean).join(', ');fig.appendChild(cap);}
+    fig.addEventListener('click',function(){ if(window.__openLB) window.__openLB(pool,i); });
+    grid.appendChild(fig);
+  });
+  window.scrollTo({top:0});
+}
+document.getElementById('backLink').addEventListener('click',function(){
+  document.getElementById('seriesView').hidden=true;
+  document.getElementById('hero').hidden=false;
+  document.getElementById('work').hidden=false;
+  var ab=document.getElementById('about'); if(ab) ab.hidden=false;
+  var ct=document.getElementById('contact'); if(ct) ct.hidden=false;
+  window.scrollTo({top:0});
+});
+// 小標題點擊改走系列視圖
+document.querySelectorAll('[data-sub]').forEach(function(el){
+  el.addEventListener('click',function(){ openSeriesView('collection',el.getAttribute('data-sub')); });
 });
