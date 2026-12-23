@@ -171,3 +171,23 @@
       buildGrid(); // shows empty state
     });
 })();
+
+// series index: counts + click to filter
+(function(){
+  fetch('photos.json').then(function(r){return r.json();}).then(function(data){
+    var counts={travel:0,hotel:0,collection:0};
+    (Array.isArray(data)?data:[]).forEach(function(p){ if(p&&counts[p.series]!=null) counts[p.series]++; });
+    document.querySelectorAll('[data-count]').forEach(function(el){
+      var n=counts[el.getAttribute('data-count')]||0;
+      el.textContent=n?('('+n+')'):'';
+    });
+  }).catch(function(){});
+  document.querySelectorAll('[data-series-link]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var f=btn.getAttribute('data-series-link');
+      var target=document.querySelector('.filters button[data-filter="'+f+'"]');
+      if(target) target.click();
+      document.getElementById('work').scrollIntoView({behavior:'smooth'});
+    });
+  });
+})();

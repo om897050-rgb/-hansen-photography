@@ -18,7 +18,13 @@
 <body>
 
 <header class="site-header">
-  <a class="wordmark" href="#top">Hansen <span>Photography</span></a>
+  <a class="wordmark" href="#top">Hansen<br><span>Photography</span></a>
+  <nav class="side-nav" aria-label="主导航">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <p class="side-sign">a mere nobody</p>
   <button class="burger" id="burgerBtn" aria-label="打开菜单" aria-expanded="false">
     <span></span><span></span>
   </button>
@@ -52,6 +58,13 @@
       <button id="heroNext" aria-label="下一张">&rarr;</button>
     </div>
     <p class="hero-caption" id="heroCaption"></p>
+  </section>
+
+  <!-- 系列索引 -->
+  <section class="series-index" aria-label="系列">
+    <button data-series-link="travel"><span class="series-name">Travel</span><span class="series-count" data-count="travel"></span></button>
+    <button data-series-link="hotel"><span class="series-name">Hotels</span><span class="series-count" data-count="hotel"></span></button>
+    <button data-series-link="collection"><span class="series-name">Collection</span><span class="series-count" data-count="collection"></span></button>
   </section>
 
   <!-- 作品墙 -->
