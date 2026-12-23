@@ -243,7 +243,8 @@ function openSeriesView(series,sub){
   var ab=document.getElementById('about'); if(ab) ab.hidden=true;
   var ct=document.getElementById('contact'); if(ct) ct.hidden=true;
   var v=document.getElementById('seriesView'); v.hidden=false;
-  document.getElementById('seriesViewTitle').textContent=cfg.title;
+  document.getElementById('seriesViewTitle').textContent=sub;
+  var _cat=document.getElementById('seriesViewCat'); if(!_cat){_cat=document.createElement('p');_cat.id='seriesViewCat';_cat.className='series-view-cat';document.getElementById('seriesViewTitle').after(_cat);} _cat.textContent=cfg.title;
   document.getElementById('seriesViewSub').textContent=(cfg.intro&&cfg.intro[sub])||cfg.sub||'';
   var list=document.getElementById('seriesViewList'); list.innerHTML='';
   cfg.items.forEach(function(name){
