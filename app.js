@@ -198,3 +198,17 @@
   }
   syncControls(); setInterval(syncControls,800);
 })();
+
+// 侧边栏 Work 展开/收起系列副标题
+(function(){
+  var t=document.getElementById('sideWorkToggle'), box=document.getElementById('sideSeries');
+  if(t&&box){ t.addEventListener('click',function(){
+    var open=box.hidden; box.hidden=!open; t.setAttribute('aria-expanded',String(open));
+  });}
+  document.querySelectorAll('.side-series-item > button').forEach(function(b){
+    b.addEventListener('click',function(){
+      var sub=b.parentElement.querySelector('.side-sub');
+      if(sub) sub.hidden=!sub.hidden;
+    });
+  });
+})();

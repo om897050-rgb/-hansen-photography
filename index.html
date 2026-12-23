@@ -20,11 +20,25 @@
 <header class="site-header">
   <a class="wordmark" href="#top">Hansen<br><span>Photography</span></a>
   <nav class="side-nav" aria-label="主导航">
-    <a href="#work">Work</a>
+    <button class="side-work-toggle" id="sideWorkToggle" aria-expanded="true">Work</button>
+    <div class="side-series" id="sideSeries">
+      <div class="side-series-item">
+        <button data-series-link="travel">Travel</button>
+        <div class="side-sub" hidden></div>
+      </div>
+      <div class="side-series-item">
+        <button data-series-link="hotel">Hotels</button>
+        <div class="side-sub" hidden></div>
+      </div>
+      <div class="side-series-item">
+        <button data-series-link="collection">Collection</button>
+        <div class="side-sub" hidden></div>
+      </div>
+    </div>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>
-  <p class="side-sign">a mere nobody</p>
+  <p class="side-sign">shot by 楊頌輝</p>
   <button class="burger" id="burgerBtn" aria-label="打开菜单" aria-expanded="false">
     <span></span><span></span>
   </button>
