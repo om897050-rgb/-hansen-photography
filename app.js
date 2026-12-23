@@ -207,7 +207,7 @@
   document.querySelectorAll('.side-series-item > button').forEach(function(b){
     b.addEventListener('click',function(){
       var sub=b.parentElement.querySelector('.side-sub');
-      if(sub) sub.hidden=!sub.hidden;
+      if(sub) sub.classList.toggle('open');
     });
   });
 })();
@@ -216,6 +216,6 @@
 document.querySelectorAll('.series-item > button').forEach(function(b){
   b.addEventListener('click',function(){
     var sub=b.parentElement.querySelector('.series-sub');
-    if(sub) sub.hidden=!sub.hidden;
+    if(sub) sub.classList.toggle('open');
   });
 });
