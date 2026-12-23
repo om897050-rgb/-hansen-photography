@@ -27,7 +27,7 @@ code{font-size:.9em;background:#f5f5f5;padding:.1em .35em}
 .menu-overlay ul{list-style:none;text-align:center}
 .menu-overlay li{margin:14px 0}
 .menu-overlay a{font-family:var(--serif);font-size:clamp(38px,7vw,64px);line-height:1.15}
-.menu-overlay a:hover{font-style:italic}
+.menu-overlay a:hover{opacity:.55}
 .menu-close{position:absolute;top:14px;right:clamp(20px,4vw,48px);font-size:38px;line-height:1;font-weight:300}
 .menu-sign{position:absolute;bottom:36px;color:var(--muted);font-family:var(--serif);font-style:normal;font-size:18px}
 
