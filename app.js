@@ -301,3 +301,15 @@ document.querySelectorAll('[data-open-series]').forEach(function(el){
 // 返回時回索引頁（封面+索引），Work 不再直接展示
 document.getElementById('backLink').addEventListener('click',function(){
   });
+
+// 手機菜單小標題點擊進系列視圖
+document.querySelectorAll('.menu-series .sub-inner > span').forEach(function(sp){
+  sp.classList.add('sub-link');
+  sp.addEventListener('click',function(){
+    var name=sp.childNodes[0].textContent.trim();
+    for(var k in SERIES_SUBS){ if(SERIES_SUBS[k].items.indexOf(name)>-1){
+      document.getElementById('menuOverlay').classList.remove('open');
+      document.body.style.overflow='';
+      openSeriesView(k,name); return; } }
+  });
+});
