@@ -372,13 +372,17 @@ document.querySelectorAll('.lb-top-nav a[href^="#"]').forEach(function(a){
 // 深色模式切换（记住选择）
 (function(){
   document.querySelectorAll('.year-copy').forEach(function(e){e.textContent=new Date().getFullYear();});
-  var btn=document.getElementById('themeToggle'); if(!btn) return;
-  btn.addEventListener('click',function(){
+  var svg='<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>';
+  document.querySelectorAll('.social-circles,.side-social').forEach(function(row){
+    var b=document.createElement('button'); b.className='theme-toggle'; b.type='button';
+    b.setAttribute('aria-label','切换深色模式'); b.title='深色 / 浅色'; b.innerHTML=svg; row.appendChild(b);
+  });
+  document.querySelectorAll('.theme-toggle').forEach(function(btn){ btn.addEventListener('click',function(){
     var dark=document.documentElement.getAttribute('data-theme')==='dark';
     if(dark){document.documentElement.removeAttribute('data-theme');}
     else{document.documentElement.setAttribute('data-theme','dark');}
     try{localStorage.setItem('hansen-theme',dark?'light':'dark');}catch(e){}
-  });
+  }); });
 })();
 // 系列页点 Work/About/站名：先退回首页再跳转
 (function(){

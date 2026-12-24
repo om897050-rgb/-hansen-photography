@@ -386,3 +386,14 @@ html[data-theme="dark"] code{background:#1c1c1c}
 .series-view-sub{max-width:760px;line-height:1.9}
 .series-view-sub p{margin:0 0 1em}
 .series-view-sub p:last-child{margin-bottom:0}
+
+/* theme: soft 0.6s transition + toggle inline with social icons (2026-12-24) */
+body,.lightbox,.menu-overlay{transition:background-color .6s ease,color .6s ease}
+a,button,p,h1,h2,h3,span,figcaption,.social-circles a,.theme-toggle{transition:color .6s ease,background-color .6s ease,border-color .6s ease,opacity .3s ease,transform .35s cubic-bezier(.22,.61,.21,1)}
+.theme-toggle{position:static;width:26px;height:26px;flex:none;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);background:transparent;cursor:pointer}
+.side-social{align-items:center}
+.side-social .theme-toggle{width:26px;height:26px}
+@media(max-width:899px){.theme-toggle{left:auto;bottom:auto}}
+@media(prefers-reduced-motion:reduce){body,.lightbox,.menu-overlay,a,button,p,h1,h2,h3,span,figcaption{transition:none}}
+.social-circles .theme-toggle{background:transparent}
+html[data-theme="dark"] .social-circles .theme-toggle{background:transparent;color:var(--ink)}
