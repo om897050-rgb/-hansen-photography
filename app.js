@@ -264,9 +264,9 @@ document.querySelectorAll('[data-sub]').forEach(function(el){
 
 // 系列專屬視圖（仿 Chelsea Sun 排版）
 var SERIES_SUBS={
-  travel:{title:'Travel',sub:'',items:['Cape Town','Japan','上海','香格里拉/麗江','江蘇']},
-  hotel:{title:'Hotels',sub:'',items:['Park Hyatt Suzhou','Banyan Tree Ringha','Songtsam Lodge','The St. Regis Zhuhai','大阪ステーションホテル','ザ・プリンス 京都宝ヶ池']},
-  collection:{title:'Collection',sub:'',items:['飛馳','明天'],intro:{'明天':'除了明天，我還能去哪裡？\n\n城市總是在向前，電車一班接著一班，人群在街道與站台之間來來往往。霓虹燈照亮夜晚，雨水模糊街景，高樓與招牌記錄著城市日復一日的變化。我試著用鏡頭留住那些稍縱即逝的瞬間：匆忙的行人、擦肩而過的列車、陌生的街道，以及那些看似平凡卻再也無法重現的日常。或許我們都在尋找某個尚未抵達的地方，在不斷變化的城市裡，尋找一個可以稍作停留的位置。列車仍舊往返，人群依然匆忙。站在月台上，遠處又傳來熟悉的聲響。\n\n至於明天，列車還會經過。','飛馳':'擦肩而過的人群，疾馳而過的電車。我們這一生，究竟要與多少人相遇，又要與多少人分開？或許大多數相逢都沒有名字，大多數離別也不曾留下痕跡。城市裡的時間彷彿被調快了，街燈亮起又熄滅，列車進站又離站，每個人都在奔赴某個目的地，卻很少有人知道自己究竟錯過了什麼。生活被切割成一個又一個需要趕上的時刻，連偶然的相遇，也漸漸成了來不及停留的過場。於是，人潮依舊洶湧，我們卻越來越難記住彼此。'}}
+  travel:{title:'Travel',sub:'酒店决定我去哪里，路决定我看见什么。',items:['Cape Town','Japan','上海','香格里拉/麗江','江蘇']},
+  hotel:{title:'Hotels',sub:'先选好住处，再从那里出发看一座城。',items:['Park Hyatt Suzhou','Banyan Tree Ringha','Songtsam Lodge','The St. Regis Zhuhai','大阪ステーションホテル','ザ・プリンス 京都宝ヶ池']},
+  collection:{title:'Collection',sub:'擦肩而过的人，和来不及停留的日常。',items:['飛馳','明天'],intro:{'明天':'除了明天，我還能去哪裡？\n\n城市總是在向前，電車一班接著一班，人群在街道與站台之間來來往往。霓虹燈照亮夜晚，雨水模糊街景，高樓與招牌記錄著城市日復一日的變化。我試著用鏡頭留住那些稍縱即逝的瞬間：匆忙的行人、擦肩而過的列車、陌生的街道，以及那些看似平凡卻再也無法重現的日常。或許我們都在尋找某個尚未抵達的地方，在不斷變化的城市裡，尋找一個可以稍作停留的位置。列車仍舊往返，人群依然匆忙。站在月台上，遠處又傳來熟悉的聲響。\n\n至於明天，列車還會經過。','飛馳':'擦肩而過的人群，疾馳而過的電車。我們這一生，究竟要與多少人相遇，又要與多少人分開？或許大多數相逢都沒有名字，大多數離別也不曾留下痕跡。城市裡的時間彷彿被調快了，街燈亮起又熄滅，列車進站又離站，每個人都在奔赴某個目的地，卻很少有人知道自己究竟錯過了什麼。生活被切割成一個又一個需要趕上的時刻，連偶然的相遇，也漸漸成了來不及停留的過場。於是，人潮依舊洶湧，我們卻越來越難記住彼此。'}}
 };
 function openSeriesView(series,sub){
   var cfg=SERIES_SUBS[series]; if(!cfg) return;
@@ -276,11 +276,11 @@ function openSeriesView(series,sub){
   var ab=document.getElementById('about'); if(ab) ab.hidden=true;
   var ct=document.getElementById('contact'); if(ct) ct.hidden=true;
   var v=document.getElementById('seriesView'); v.hidden=false;
+  document.body.classList.add('series-mode');
   v.classList.remove('view-enter'); void v.offsetWidth; v.classList.add('view-enter');
   var _m=document.querySelector('main'); if(_m) _m.classList.remove('home-enter');
   document.getElementById('seriesViewTitle').textContent=sub;
-  var _cat=document.getElementById('seriesViewCat'); if(!_cat){_cat=document.createElement('p');_cat.id='seriesViewCat';_cat.className='series-view-cat';document.getElementById('seriesViewTitle').after(_cat);} _cat.textContent=cfg.title;
-  document.getElementById('seriesViewSub').textContent=(cfg.intro&&cfg.intro[sub])||cfg.sub||'';
+  var _intro=(cfg.intro&&cfg.intro[sub])||cfg.sub||''; document.getElementById('seriesViewSub').textContent=_intro.split(/\n/)[0].split('。')[0]+(_intro.indexOf('。')>-1?'。':'');
   var list=document.getElementById('seriesViewList'); list.innerHTML='';
   cfg.items.forEach(function(name){
     var sp=document.createElement('span'); sp.textContent=name;
@@ -302,7 +302,7 @@ function openSeriesView(series,sub){
   window.scrollTo({top:0});
 }
 document.getElementById('backLink').addEventListener('click',function(){
-  document.getElementById('seriesView').hidden=true;
+  document.getElementById('seriesView').hidden=true; document.body.classList.remove('series-mode');
   var _m2=document.querySelector('main'); if(_m2){_m2.classList.remove('home-enter'); void _m2.offsetWidth; _m2.classList.add('home-enter');}
   document.getElementById('hero').hidden=false;
   var _idx=document.querySelector('.series-index'); if(_idx) _idx.hidden=false;
@@ -367,3 +367,26 @@ document.querySelectorAll('.lb-top-nav a[href^="#"]').forEach(function(a){
     lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow='';
   });
 });
+
+
+// 深色模式切换（记住选择）
+(function(){
+  document.querySelectorAll('.year-copy').forEach(function(e){e.textContent=new Date().getFullYear();});
+  var btn=document.getElementById('themeToggle'); if(!btn) return;
+  btn.addEventListener('click',function(){
+    var dark=document.documentElement.getAttribute('data-theme')==='dark';
+    if(dark){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme','dark');}
+    try{localStorage.setItem('hansen-theme',dark?'light':'dark');}catch(e){}
+  });
+})();
+// 系列页点 Work/About/站名：先退回首页再跳转
+(function(){
+  function exitSeries(){
+    if(!document.body.classList.contains('series-mode')) return;
+    document.getElementById('backLink').click();
+  }
+  document.querySelectorAll('.top-nav a[href^="#"], .wordmark').forEach(function(a){
+    a.addEventListener('click',exitSeries);
+  });
+})();
