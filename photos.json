@@ -8,13 +8,6 @@
   "coverOnly": true
  },
  {
-  "file": "../44E9CD68-2D62-4FF5-9143-44E645A61494.jpeg",
-  "title": "",
-  "location": "",
-  "series": "collection",
-  "sub": "飛馳"
- },
- {
   "file": "../R0006620.jpeg",
   "title": "",
   "location": "",
@@ -35,6 +28,7 @@
   "series": "collection",
   "sub": "飛馳"
  },
+ {"file":"../feichi-a.jpg","title":"","location":"","series":"collection","sub":"飛馳"},
  {
   "file": "../R0006834.jpeg",
   "title": "",
@@ -49,6 +43,7 @@
   "series": "collection",
   "sub": "飛馳"
  },
+ {"file":"../feichi-b.jpg","title":"","location":"","series":"collection","sub":"飛馳"},
  {
   "file": "../R0006934.jpeg",
   "title": "",
