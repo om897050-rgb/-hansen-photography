@@ -231,8 +231,8 @@ document.querySelectorAll('[data-sub]').forEach(function(el){
 
 // 系列專屬視圖（仿 Chelsea Sun 排版）
 var SERIES_SUBS={
-  travel:{title:'Travel',sub:'',items:['Cape Town','Japan','上海','Yunnan','江蘇']},
-  hotel:{title:'Hotels',sub:'',items:['Park Hyatt Suzhou','Banyan Tree Ringha','香格里拉/麗江','The St. Regis Zhuhai','大阪ステーションホテル','ザ・プリンス 京都宝ヶ池']},
+  travel:{title:'Travel',sub:'',items:['Cape Town','Japan','上海','香格里拉/麗江','江蘇']},
+  hotel:{title:'Hotels',sub:'',items:['Park Hyatt Suzhou','Banyan Tree Ringha','Songtsam Lodge','The St. Regis Zhuhai','大阪ステーションホテル','ザ・プリンス 京都宝ヶ池']},
   collection:{title:'Collection',sub:'',items:['飛馳','明天'],intro:{'飛馳':'擦肩而過的人群，疾馳而過的電車。我們這一生，究竟要與多少人相遇，又要與多少人分開？或許大多數相逢都沒有名字，大多數離別也不曾留下痕跡。城市裡的時間彷彿被調快了，街燈亮起又熄滅，列車進站又離站，每個人都在奔赴某個目的地，卻很少有人知道自己究竟錯過了什麼。生活被切割成一個又一個需要趕上的時刻，連偶然的相遇，也漸漸成了來不及停留的過場。於是，人潮依舊洶湧，我們卻越來越難記住彼此。'}}
 };
 function openSeriesView(series,sub){
