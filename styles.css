@@ -397,3 +397,11 @@ a,button,p,h1,h2,h3,span,figcaption,.social-circles a,.theme-toggle{transition:c
 @media(prefers-reduced-motion:reduce){body,.lightbox,.menu-overlay,a,button,p,h1,h2,h3,span,figcaption{transition:none}}
 .social-circles .theme-toggle{background:transparent}
 html[data-theme="dark"] .social-circles .theme-toggle{background:transparent;color:var(--ink)}
+
+/* icon alignment + iOS dark (2026-12-24) */
+.side-social,.social-circles{display:flex;align-items:center;gap:14px}
+.side-social a,.social-circles a,.side-social .theme-toggle,.social-circles .theme-toggle{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center;border:0;border-radius:0;background:transparent;padding:0;margin:0;line-height:0;box-sizing:border-box}
+.side-social svg,.social-circles svg{width:18px;height:18px;display:block}
+html[data-theme="dark"]{--bg:#1C1C1E;--ink:#F5F5F7;--muted:#98989F;--grey:#98989F;--line:rgba(255,255,255,.12)}
+html[data-theme="dark"] .lightbox,html[data-theme="dark"] .menu-overlay{background:#1C1C1E}
+html[data-theme="dark"] code{background:#2C2C2E}
