@@ -110,13 +110,14 @@
 
   /* ---------- lightbox ---------- */
   var lb = $("lightbox");
-  function openLightbox(list, i) { window.__openLB=openLightbox;
+  function openLightbox(list, i) {
     lbList = list; lbIdx = i;
     lb.classList.add("open");
     lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
     showLb();
   }
+  window.__openLB=openLightbox;
   function closeLightbox() {
     lb.classList.remove("open");
     lb.setAttribute("aria-hidden", "true");
@@ -125,9 +126,17 @@
   function showLb() {
     var p = lbList[lbIdx];
     if (!p) return;
-    $("lbImg").src = src(p);
-    $("lbImg").alt = p.title || "photograph";
-    $("lbCaption").innerHTML = captionHTML(p);
+    var img = $("lbImg");
+    img.classList.add("lb-fading");
+    var pre = new Image();
+    pre.onload = pre.onerror = function () {
+      img.src = src(p); img.alt = p.title || "photograph";
+      requestAnimationFrame(function(){ img.classList.remove("lb-fading"); });
+    };
+    pre.src = src(p);
+    var cat = [p.sub, p.location].filter(Boolean).join(" · ");
+    $("lbCaption").innerHTML = '<span class="lb-cat">' + escapeHTML(cat) + '</span>' +
+      (lbList.length > 1 ? '<span class="lb-count">' + (lbIdx + 1) + " / " + lbList.length + "</span>" : "");
     var multi = lbList.length > 1;
     $("lbPrev").style.display = multi ? "" : "none";
     $("lbNext").style.display = multi ? "" : "none";
