@@ -134,9 +134,12 @@
       requestAnimationFrame(function(){ img.classList.remove("lb-fading"); });
     };
     pre.src = src(p);
-    var cat = [p.sub, p.location].filter(Boolean).join(" · ");
-    $("lbCaption").innerHTML = '<span class="lb-cat">' + escapeHTML(cat) + '</span>' +
-      (lbList.length > 1 ? '<span class="lb-count">' + (lbIdx + 1) + " / " + lbList.length + "</span>" : "");
+    var seriesName = {travel:"Travel",hotel:"Hotels",collection:"Collection",work:"Work"}[p.series] || "Photography";
+    var left = p.sub || p.location || "China";
+    var right = lbList.length > 1 ? ((lbIdx + 1) + " / " + lbList.length) : "Other";
+    $("lbCaption").innerHTML = '<span class="lb-left">' + escapeHTML(left) + '</span>' +
+      '<span class="lb-center">' + escapeHTML(seriesName) + ' \u2197</span>' +
+      '<span class="lb-right">' + escapeHTML(right) + '</span>';
     var multi = lbList.length > 1;
     $("lbPrev").style.display = multi ? "" : "none";
     $("lbNext").style.display = multi ? "" : "none";
