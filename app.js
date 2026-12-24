@@ -280,7 +280,7 @@ function openSeriesView(series,sub){
   v.classList.remove('view-enter'); void v.offsetWidth; v.classList.add('view-enter');
   var _m=document.querySelector('main'); if(_m) _m.classList.remove('home-enter');
   document.getElementById('seriesViewTitle').textContent=sub;
-  var _intro=(cfg.intro&&cfg.intro[sub])||cfg.sub||''; document.getElementById('seriesViewSub').textContent=_intro.split(/\n/)[0].split('。')[0]+(_intro.indexOf('。')>-1?'。':'');
+  var _intro=(cfg.intro&&cfg.intro[sub])||cfg.sub||''; var _subEl=document.getElementById('seriesViewSub'); _subEl.innerHTML=''; _intro.split(/\n\n+/).forEach(function(para){ var p=document.createElement('p'); p.textContent=para; _subEl.appendChild(p); });
   var list=document.getElementById('seriesViewList'); list.innerHTML='';
   cfg.items.forEach(function(name){
     var sp=document.createElement('span'); sp.textContent=name;

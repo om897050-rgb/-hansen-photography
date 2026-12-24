@@ -382,3 +382,7 @@ html[data-theme="dark"] code{background:#1c1c1c}
 .theme-toggle:hover{opacity:.65;transform:rotate(180deg)}
 @media(min-width:900px){.side-social{margin-bottom:52px}.sv-rail-foot{padding-bottom:52px}}
 @media(max-width:899px){.theme-toggle{left:20px;bottom:20px}}
+
+.series-view-sub{max-width:760px;line-height:1.9}
+.series-view-sub p{margin:0 0 1em}
+.series-view-sub p:last-child{margin-bottom:0}
