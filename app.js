@@ -115,7 +115,9 @@
     lb.classList.add("open");
     lb.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
-    showLb();
+    var fig=document.querySelector(".lb-figure");
+    fig.classList.remove("lb-next-anim","lb-prev-anim","lb-open-anim"); void fig.offsetWidth; fig.classList.add("lb-open-anim");
+    showLb(0);
   }
   window.__openLB=openLightbox;
   function closeLightbox() {
@@ -123,7 +125,7 @@
     lb.setAttribute("aria-hidden", "true");
     document.body.style.overflow = "";
   }
-  function showLb() {
+  function showLb(dir) {
     var p = lbList[lbIdx];
     if (!p) return;
     var img = $("lbImg");
@@ -135,6 +137,9 @@
       requestAnimationFrame(function(){ img.classList.remove("lb-fading"); });
     };
     pre.src = src(p);
+    // preload neighbours so left/right switching never stalls
+    [1,-1].forEach(function(d){ var n=lbList[(lbIdx+d+lbList.length)%lbList.length]; if(n&&n!==p){ var im=new Image(); im.src=src(n); } });
+    if(dir){ var fig=document.querySelector(".lb-figure"); fig.classList.remove("lb-next-anim","lb-prev-anim","lb-open-anim"); void fig.offsetWidth; fig.classList.add(dir>0?"lb-next-anim":"lb-prev-anim"); }
     var seriesName = {travel:"Travel",hotel:"Hotels",collection:"Collection",work:"Work"}[p.series] || "Work";
     var left = p.sub || p.location || seriesName;
     var right = lbList.length > 1 ? ((lbIdx + 1) + " / " + lbList.length) : (p.location && p.sub ? p.location : "楊頌輝");
@@ -164,7 +169,7 @@
   function stepLb(d) {
     if (!lbList.length) return;
     lbIdx = (lbIdx + d + lbList.length) % lbList.length;
-    showLb();
+    showLb(d);
   }
   $("lbClose").addEventListener("click", closeLightbox);
   $("lbPrev").addEventListener("click", function () { stepLb(-1); });
@@ -271,6 +276,8 @@ function openSeriesView(series,sub){
   var ab=document.getElementById('about'); if(ab) ab.hidden=true;
   var ct=document.getElementById('contact'); if(ct) ct.hidden=true;
   var v=document.getElementById('seriesView'); v.hidden=false;
+  v.classList.remove('view-enter'); void v.offsetWidth; v.classList.add('view-enter');
+  var _m=document.querySelector('main'); if(_m) _m.classList.remove('home-enter');
   document.getElementById('seriesViewTitle').textContent=sub;
   var _cat=document.getElementById('seriesViewCat'); if(!_cat){_cat=document.createElement('p');_cat.id='seriesViewCat';_cat.className='series-view-cat';document.getElementById('seriesViewTitle').after(_cat);} _cat.textContent=cfg.title;
   document.getElementById('seriesViewSub').textContent=(cfg.intro&&cfg.intro[sub])||cfg.sub||'';
@@ -288,6 +295,7 @@ function openSeriesView(series,sub){
     var img=document.createElement('img'); img.src='photos/'+p.file; img.alt=p.title||'photograph'; img.loading='lazy';
     fig.appendChild(img);
     if(p.title||p.location){var cap=document.createElement('figcaption');cap.textContent=[p.title,p.location].filter(Boolean).join(', ');fig.appendChild(cap);}
+    fig.style.animationDelay=Math.min(i*55,550)+'ms';
     fig.addEventListener('click',function(){ if(window.__openLB) window.__openLB(pool,i); });
     grid.appendChild(fig);
   });
@@ -295,6 +303,7 @@ function openSeriesView(series,sub){
 }
 document.getElementById('backLink').addEventListener('click',function(){
   document.getElementById('seriesView').hidden=true;
+  var _m2=document.querySelector('main'); if(_m2){_m2.classList.remove('home-enter'); void _m2.offsetWidth; _m2.classList.add('home-enter');}
   document.getElementById('hero').hidden=false;
   var _idx=document.querySelector('.series-index'); if(_idx) _idx.hidden=false;
   document.getElementById('work').hidden=false;
