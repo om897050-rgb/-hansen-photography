@@ -131,12 +131,13 @@
     var pre = new Image();
     pre.onload = pre.onerror = function () {
       img.src = src(p); img.alt = p.title || "photograph";
+      fitLbFigure(pre.naturalWidth, pre.naturalHeight);
       requestAnimationFrame(function(){ img.classList.remove("lb-fading"); });
     };
     pre.src = src(p);
-    var seriesName = {travel:"Travel",hotel:"Hotels",collection:"Collection",work:"Work"}[p.series] || "Photography";
-    var left = p.sub || p.location || "China";
-    var right = lbList.length > 1 ? ((lbIdx + 1) + " / " + lbList.length) : "Other";
+    var seriesName = {travel:"Travel",hotel:"Hotels",collection:"Collection",work:"Work"}[p.series] || "Work";
+    var left = p.sub || p.location || seriesName;
+    var right = lbList.length > 1 ? ((lbIdx + 1) + " / " + lbList.length) : (p.location && p.sub ? p.location : "楊頌輝");
     $("lbCaption").innerHTML = '<span class="lb-left">' + escapeHTML(left) + '</span>' +
       '<span class="lb-center">' + escapeHTML(seriesName) + ' \u2197</span>' +
       '<span class="lb-right">' + escapeHTML(right) + '</span>';
@@ -144,6 +145,22 @@
     $("lbPrev").style.display = multi ? "" : "none";
     $("lbNext").style.display = multi ? "" : "none";
   }
+
+  function fitLbFigure(nw, nh) {
+    var fig = document.querySelector(".lb-figure");
+    if (!fig || !nw || !nh) return;
+    var ratio = nw / nh;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var maxW = vw <= 820 ? vw * 0.92 : Math.min(vw * 0.68, 1120);
+    var maxH = vh * (vw <= 820 ? 0.68 : 0.66);
+    var w = Math.min(maxW, maxH * ratio);
+    fig.style.width = Math.round(w) + "px";
+    fig.classList.toggle("lb-portrait", ratio < 1);
+  }
+  window.addEventListener("resize", function () {
+    var img = $("lbImg");
+    if (lb.classList.contains("open") && img.naturalWidth) fitLbFigure(img.naturalWidth, img.naturalHeight);
+  });
   function stepLb(d) {
     if (!lbList.length) return;
     lbIdx = (lbIdx + d + lbList.length) % lbList.length;
@@ -322,5 +339,22 @@ document.querySelectorAll('.menu-series .sub-inner > span').forEach(function(sp)
       document.getElementById('menuOverlay').classList.remove('open');
       document.body.style.overflow='';
       openSeriesView(k,name); return; } }
+  });
+});
+
+// 顶部/灯箱导航：用 Hansen 自己的栏目
+document.querySelectorAll('[data-nav-series]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    e.preventDefault();
+    var lb=document.getElementById('lightbox');
+    if(lb.classList.contains('open')){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow=''; }
+    var s=a.getAttribute('data-nav-series');
+    openSeriesView(s, SERIES_SUBS[s].items[0]);
+  });
+});
+document.querySelectorAll('.lb-top-nav a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(){
+    var lb=document.getElementById('lightbox');
+    lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow='';
   });
 });
