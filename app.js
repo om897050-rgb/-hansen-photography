@@ -75,9 +75,8 @@
 
   /* ---------- grid + filters ---------- */
   function visiblePhotos() {
-    var pool = photos.filter(function (p) { return !p.coverOnly; });
-    if(currentSub) return pool.filter(function(p){return p.sub===currentSub;});
-    return currentFilter === "all" ? pool : pool.filter(function (p) { return p.series === currentFilter; });
+    // Work 只展示精选（series: "work"），暂无精选时为空状态；各系列照片在系列视图里看
+    return photos.filter(function (p) { return !p.coverOnly && p.series === "work"; });
   }
   function buildGrid() {
     var grid = $("grid"), list = visiblePhotos();
