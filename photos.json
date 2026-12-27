@@ -256,13 +256,6 @@
     "sub": "明天"
   },
   {
-    "file": "../ringha-01.jpg",
-    "title": "",
-    "location": "Shangri-La",
-    "series": "hotel",
-    "sub": "香格里拉仁安悅榕莊"
-  },
-  {
     "file": "../ringha-02.jpg",
     "title": "",
     "location": "Shangri-La",
@@ -270,14 +263,21 @@
     "sub": "香格里拉仁安悅榕莊"
   },
   {
-    "file": "../ringha-03.jpg",
+    "file": "../ringha-10.jpg",
     "title": "",
     "location": "Shangri-La",
     "series": "hotel",
     "sub": "香格里拉仁安悅榕莊"
   },
   {
-    "file": "../ringha-04.jpg",
+    "file": "../ringha-01.jpg",
+    "title": "",
+    "location": "Shangri-La",
+    "series": "hotel",
+    "sub": "香格里拉仁安悅榕莊"
+  },
+  {
+    "file": "../ringha-07.jpg",
     "title": "",
     "location": "Shangri-La",
     "series": "hotel",
@@ -298,7 +298,21 @@
     "sub": "香格里拉仁安悅榕莊"
   },
   {
-    "file": "../ringha-07.jpg",
+    "file": "../ringha-16.jpg",
+    "title": "",
+    "location": "Shangri-La",
+    "series": "hotel",
+    "sub": "香格里拉仁安悅榕莊"
+  },
+  {
+    "file": "../ringha-04.jpg",
+    "title": "",
+    "location": "Shangri-La",
+    "series": "hotel",
+    "sub": "香格里拉仁安悅榕莊"
+  },
+  {
+    "file": "../ringha-20.jpg",
     "title": "",
     "location": "Shangri-La",
     "series": "hotel",
@@ -312,14 +326,14 @@
     "sub": "香格里拉仁安悅榕莊"
   },
   {
-    "file": "../ringha-09.jpg",
+    "file": "../ringha-12.jpg",
     "title": "",
     "location": "Shangri-La",
     "series": "hotel",
     "sub": "香格里拉仁安悅榕莊"
   },
   {
-    "file": "../ringha-10.jpg",
+    "file": "../ringha-17.jpg",
     "title": "",
     "location": "Shangri-La",
     "series": "hotel",
@@ -333,13 +347,6 @@
     "sub": "香格里拉仁安悅榕莊"
   },
   {
-    "file": "../ringha-12.jpg",
-    "title": "",
-    "location": "Shangri-La",
-    "series": "hotel",
-    "sub": "香格里拉仁安悅榕莊"
-  },
-  {
     "file": "../ringha-13.jpg",
     "title": "",
     "location": "Shangri-La",
@@ -347,28 +354,14 @@
     "sub": "香格里拉仁安悅榕莊"
   },
   {
+    "file": "../ringha-09.jpg",
+    "title": "",
+    "location": "Shangri-La",
+    "series": "hotel",
+    "sub": "香格里拉仁安悅榕莊"
+  },
+  {
     "file": "../ringha-14.jpg",
-    "title": "",
-    "location": "Shangri-La",
-    "series": "hotel",
-    "sub": "香格里拉仁安悅榕莊"
-  },
-  {
-    "file": "../ringha-15.jpg",
-    "title": "",
-    "location": "Shangri-La",
-    "series": "hotel",
-    "sub": "香格里拉仁安悅榕莊"
-  },
-  {
-    "file": "../ringha-16.jpg",
-    "title": "",
-    "location": "Shangri-La",
-    "series": "hotel",
-    "sub": "香格里拉仁安悅榕莊"
-  },
-  {
-    "file": "../ringha-17.jpg",
     "title": "",
     "location": "Shangri-La",
     "series": "hotel",
@@ -389,14 +382,68 @@
     "sub": "香格里拉仁安悅榕莊"
   },
   {
-    "file": "../ringha-20.jpg",
+    "file": "../ringha-03.jpg",
     "title": "",
     "location": "Shangri-La",
     "series": "hotel",
     "sub": "香格里拉仁安悅榕莊"
   },
   {
+    "file": "../ringha-15.jpg",
+    "title": "",
+    "location": "Shangri-La",
+    "series": "hotel",
+    "sub": "香格里拉仁安悅榕莊"
+  },
+  {
+    "file": "../R0012452.jpeg",
+    "title": "",
+    "location": "",
+    "series": "hotel",
+    "sub": "松贊塔城山居",
+    "portrait": true
+  },
+  {
+    "file": "../R0012456.jpeg",
+    "title": "",
+    "location": "",
+    "series": "hotel",
+    "sub": "松贊塔城山居",
+    "portrait": true
+  },
+  {
+    "file": "../YBFNE5829.jpeg",
+    "title": "",
+    "location": "",
+    "series": "hotel",
+    "sub": "松贊塔城山居",
+    "portrait": true
+  },
+  {
+    "file": "../R0012651.jpeg",
+    "title": "",
+    "location": "",
+    "series": "hotel",
+    "sub": "松贊塔城山居",
+    "portrait": true
+  },
+  {
     "file": "../IMG_3137.jpeg",
+    "title": "",
+    "location": "",
+    "series": "hotel",
+    "sub": "松贊塔城山居",
+    "portrait": true
+  },
+  {
+    "file": "../R001E2505.jpeg",
+    "title": "",
+    "location": "",
+    "series": "hotel",
+    "sub": "松贊塔城山居"
+  },
+  {
+    "file": "../R001E2419.jpeg",
     "title": "",
     "location": "",
     "series": "hotel",
@@ -436,14 +483,6 @@
     "portrait": true
   },
   {
-    "file": "../R0012446.jpeg",
-    "title": "",
-    "location": "",
-    "series": "hotel",
-    "sub": "松贊塔城山居",
-    "portrait": true
-  },
-  {
     "file": "../R0012447.jpeg",
     "title": "",
     "location": "",
@@ -452,15 +491,7 @@
     "portrait": true
   },
   {
-    "file": "../R0012452.jpeg",
-    "title": "",
-    "location": "",
-    "series": "hotel",
-    "sub": "松贊塔城山居",
-    "portrait": true
-  },
-  {
-    "file": "../R0012456.jpeg",
+    "file": "../R0012446.jpeg",
     "title": "",
     "location": "",
     "series": "hotel",
@@ -469,37 +500,6 @@
   },
   {
     "file": "../R0012586.jpeg",
-    "title": "",
-    "location": "",
-    "series": "hotel",
-    "sub": "松贊塔城山居",
-    "portrait": true
-  },
-  {
-    "file": "../R0012651.jpeg",
-    "title": "",
-    "location": "",
-    "series": "hotel",
-    "sub": "松贊塔城山居",
-    "portrait": true
-  },
-  {
-    "file": "../R001E2419.jpeg",
-    "title": "",
-    "location": "",
-    "series": "hotel",
-    "sub": "松贊塔城山居",
-    "portrait": true
-  },
-  {
-    "file": "../R001E2505.jpeg",
-    "title": "",
-    "location": "",
-    "series": "hotel",
-    "sub": "松贊塔城山居"
-  },
-  {
-    "file": "../YBFNE5829.jpeg",
     "title": "",
     "location": "",
     "series": "hotel",
