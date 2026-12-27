@@ -507,14 +507,6 @@
     "portrait": true
   },
   {
-    "file": "../IMG_2663.jpeg",
-    "series": "hotel",
-    "sub": "松贊綠谷山居香格里拉",
-    "title": "",
-    "location": "",
-    "portrait": true
-  },
-  {
     "file": "../R0012227.jpeg",
     "series": "hotel",
     "sub": "松贊綠谷山居香格里拉",
@@ -678,6 +670,14 @@
   },
   {
     "file": "../R0012340.jpeg",
+    "series": "hotel",
+    "sub": "松贊綠谷山居香格里拉",
+    "title": "",
+    "location": "",
+    "portrait": true
+  },
+  {
+    "file": "../IMG_2663.jpeg",
     "series": "hotel",
     "sub": "松贊綠谷山居香格里拉",
     "title": "",
