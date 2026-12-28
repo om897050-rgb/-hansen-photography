@@ -685,6 +685,14 @@
     "portrait": true
   },
   {
+    "file": "../R0012980.jpeg",
+    "series": "hotel",
+    "sub": "成都麗思卡爾頓",
+    "title": "",
+    "location": "",
+    "portrait": true
+  },
+  {
     "file": "../R0012826.jpeg",
     "series": "hotel",
     "sub": "成都麗思卡爾頓",
@@ -777,13 +785,5 @@
     "sub": "成都麗思卡爾頓",
     "title": "",
     "location": ""
-  },
-  {
-    "file": "../R0012980.jpeg",
-    "series": "hotel",
-    "sub": "成都麗思卡爾頓",
-    "title": "",
-    "location": "",
-    "portrait": true
   }
 ]
