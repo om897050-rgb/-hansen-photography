@@ -409,8 +409,13 @@ document.querySelectorAll('.lb-top-nav a[href^="#"]').forEach(function(a){
   var btn=document.getElementById('svListToggle'), list=document.getElementById('seriesViewList');
   if(!btn||!list) return;
   btn.addEventListener('click',function(){
-    var open=list.classList.toggle('expanded');
+    var open=btn.getAttribute('aria-expanded')!=='true';
     btn.setAttribute('aria-expanded',String(open));
     btn.setAttribute('aria-label',open?'收起系列':'展开全部系列');
+    list.style.height=list.getBoundingClientRect().height+'px';
+    requestAnimationFrame(function(){
+      list.style.height=(open?list.scrollHeight:58)+'px';
+    });
+    setTimeout(function(){ if(open) list.style.height='auto'; else list.style.height=''; },600);
   });
 })();
