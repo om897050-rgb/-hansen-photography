@@ -424,3 +424,9 @@ html[data-theme="dark"] code{background:#2C2C2E}
 
 /* 2026-12-28: series rail foot sign, same group as homepage sidebar */
 .sv-sign{font-family:var(--serif);font-size:16px;line-height:1.55;color:var(--muted);margin:0 0 14px}
+
+/* 2026-12-28: series rail foot group lower, align homepage bottom spacing */
+@media(min-width:900px){
+  .sv-rail{height:calc(100vh - 128px)}
+  .sv-rail-foot{padding-bottom:24px}
+}
