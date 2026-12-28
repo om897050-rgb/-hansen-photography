@@ -390,7 +390,7 @@ document.querySelectorAll('.lb-top-nav a[href^="#"]').forEach(function(a){
     if(!document.body.classList.contains('series-mode')) return;
     document.getElementById('backLink').click();
   }
-  document.querySelectorAll('.top-nav a[href^="#"], .wordmark').forEach(function(a){
+  document.querySelectorAll('.top-nav a[href^="#"]:not([data-nav-series]), .wordmark').forEach(function(a){
     a.addEventListener('click',exitSeries);
   });
 })();
