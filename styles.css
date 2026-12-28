@@ -434,3 +434,13 @@ html[data-theme="dark"] code{background:#2C2C2E}
 /* 2026-12-28: sidebar expand smooth (theme transition had overridden grid rows) */
 .side-sub,.series-sub{transition:grid-template-rows .65s cubic-bezier(.22,.61,.21,1),opacity .5s ease,color .6s ease}
 #sideSeries{overflow:hidden;transition:height .65s cubic-bezier(.22,.61,.21,1),opacity .5s ease}
+
+/* 2026-12-28: mobile series list two rows + arrow expand */
+.sv-list-toggle{display:none}
+@media(max-width:820px){
+  .series-view-list{max-height:58px;overflow:hidden;transition:max-height .55s cubic-bezier(.22,.61,.21,1)}
+  .series-view-list.expanded{max-height:420px}
+  .sv-list-toggle{display:flex;align-items:center;justify-content:center;width:44px;height:28px;margin:2px auto 0;background:none;border:0;cursor:pointer;color:var(--ink)}
+  .sv-list-arrow{display:block;width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .45s cubic-bezier(.22,.61,.21,1)}
+  .sv-list-toggle[aria-expanded="true"] .sv-list-arrow{transform:rotate(225deg) translateY(-2px)}
+}

@@ -403,3 +403,14 @@ document.querySelectorAll('.lb-top-nav a[href^="#"]').forEach(function(a){
     a.addEventListener('click',exitSeries);
   });
 })();
+
+// mobile series list expand toggle
+(function(){
+  var btn=document.getElementById('svListToggle'), list=document.getElementById('seriesViewList');
+  if(!btn||!list) return;
+  btn.addEventListener('click',function(){
+    var open=list.classList.toggle('expanded');
+    btn.setAttribute('aria-expanded',String(open));
+    btn.setAttribute('aria-label',open?'收起系列':'展开全部系列');
+  });
+})();
