@@ -237,7 +237,16 @@
 (function(){
   var t=document.getElementById('sideWorkToggle'), box=document.getElementById('sideSeries');
   if(t&&box){ t.addEventListener('click',function(){
-    var open=box.hidden; box.hidden=!open; t.setAttribute('aria-expanded',String(open));
+    var open=box.hidden; t.setAttribute('aria-expanded',String(open));
+    if(open){
+      box.hidden=false; box.style.height='0px'; box.style.opacity='0';
+      requestAnimationFrame(function(){ box.style.height=box.scrollHeight+'px'; box.style.opacity='1'; });
+      setTimeout(function(){ box.style.height=''; box.style.opacity=''; },700);
+    }else{
+      box.style.height=box.scrollHeight+'px'; box.style.opacity='1';
+      requestAnimationFrame(function(){ box.style.height='0px'; box.style.opacity='0'; });
+      setTimeout(function(){ box.hidden=true; box.style.height=''; box.style.opacity=''; },700);
+    }
   });}
   document.querySelectorAll('.side-series-item > button').forEach(function(b){
     b.addEventListener('click',function(){

@@ -430,3 +430,7 @@ html[data-theme="dark"] code{background:#2C2C2E}
   .sv-rail{height:calc(100vh - 128px)}
   .sv-rail-foot{padding-bottom:24px}
 }
+
+/* 2026-12-28: sidebar expand smooth (theme transition had overridden grid rows) */
+.side-sub,.series-sub{transition:grid-template-rows .65s cubic-bezier(.22,.61,.21,1),opacity .5s ease,color .6s ease}
+#sideSeries{overflow:hidden;transition:height .65s cubic-bezier(.22,.61,.21,1),opacity .5s ease}
