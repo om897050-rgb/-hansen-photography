@@ -421,3 +421,6 @@ html[data-theme="dark"] code{background:#2C2C2E}
 /* 2026-12-28: unify theme transition duration (sidebar was instant/.3s vs body .6s) */
 .site-header,.sv-rail,.site-footer,.series-view{transition:background-color .6s ease,color .6s ease,border-color .6s ease}
 .side-nav a,.side-series-item>button,.side-sub,.side-sub span,.side-sign,.side-loc,.series-index .series-name,.sub-link,.series-view-list span,.back-link{transition:color .6s ease,background-color .6s ease,border-color .6s ease,opacity .3s ease,transform .35s cubic-bezier(.22,.61,.21,1)}
+
+/* 2026-12-28: series rail foot sign, same group as homepage sidebar */
+.sv-sign{font-family:var(--serif);font-size:16px;line-height:1.55;color:var(--muted);margin:0 0 14px}
