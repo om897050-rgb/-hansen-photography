@@ -902,6 +902,14 @@
     "portrait": true
   },
   {
+    "file": "../IMG_5251.jpeg",
+    "series": "hotel",
+    "sub": "南京麗思卡爾頓",
+    "title": "",
+    "location": "",
+    "portrait": true
+  },
+  {
     "file": "../IMG_5264.jpeg",
     "series": "hotel",
     "sub": "南京麗思卡爾頓",
@@ -910,7 +918,15 @@
     "portrait": true
   },
   {
-    "file": "../IMG_5265.jpeg",
+    "file": "../IMG_1137.jpeg",
+    "series": "hotel",
+    "sub": "南京麗思卡爾頓",
+    "title": "",
+    "location": "",
+    "portrait": true
+  },
+  {
+    "file": "../IMG_5282.jpeg",
     "series": "hotel",
     "sub": "南京麗思卡爾頓",
     "title": "",
@@ -919,22 +935,6 @@
   },
   {
     "file": "../IMG_1127.jpeg",
-    "series": "hotel",
-    "sub": "南京麗思卡爾頓",
-    "title": "",
-    "location": "",
-    "portrait": true
-  },
-  {
-    "file": "../IMG_5233.jpeg",
-    "series": "hotel",
-    "sub": "南京麗思卡爾頓",
-    "title": "",
-    "location": "",
-    "portrait": true
-  },
-  {
-    "file": "../IMG_5251.jpeg",
     "series": "hotel",
     "sub": "南京麗思卡爾頓",
     "title": "",
@@ -958,23 +958,30 @@
     "portrait": true
   },
   {
+    "file": "../IMG_1159.jpeg",
+    "series": "hotel",
+    "sub": "南京麗思卡爾頓",
+    "title": "",
+    "location": ""
+  },
+  {
+    "file": "../IMG_5265.jpeg",
+    "series": "hotel",
+    "sub": "南京麗思卡爾頓",
+    "title": "",
+    "location": "",
+    "portrait": true
+  },
+  {
+    "file": "../IMG_5233.jpeg",
+    "series": "hotel",
+    "sub": "南京麗思卡爾頓",
+    "title": "",
+    "location": "",
+    "portrait": true
+  },
+  {
     "file": "../IMG_5299.jpeg",
-    "series": "hotel",
-    "sub": "南京麗思卡爾頓",
-    "title": "",
-    "location": "",
-    "portrait": true
-  },
-  {
-    "file": "../IMG_5300.jpeg",
-    "series": "hotel",
-    "sub": "南京麗思卡爾頓",
-    "title": "",
-    "location": "",
-    "portrait": true
-  },
-  {
-    "file": "../IMG_5282.jpeg",
     "series": "hotel",
     "sub": "南京麗思卡爾頓",
     "title": "",
@@ -990,14 +997,6 @@
     "portrait": true
   },
   {
-    "file": "../IMG_1137.jpeg",
-    "series": "hotel",
-    "sub": "南京麗思卡爾頓",
-    "title": "",
-    "location": "",
-    "portrait": true
-  },
-  {
     "file": "../IMG_1135.jpeg",
     "series": "hotel",
     "sub": "南京麗思卡爾頓",
@@ -1005,10 +1004,11 @@
     "location": ""
   },
   {
-    "file": "../IMG_1159.jpeg",
+    "file": "../IMG_5300.jpeg",
     "series": "hotel",
     "sub": "南京麗思卡爾頓",
     "title": "",
-    "location": ""
+    "location": "",
+    "portrait": true
   }
 ]
